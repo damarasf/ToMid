@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Penyesuaian tampilan komponen Magenta midi-player agar serasi tema */
+midi-player {
+  width: 100%;
+  --controls-color: theme("colors.slate.500");
+}
+midi-visualizer {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+midi-visualizer .piano-roll-visualizer {
+  background: transparent;
+}
+midi-visualizer svg rect.note {
+  fill: theme("colors.brand.500");
+}

@@ -1,0 +1,35 @@
+# ============================================================
+#  AI Piano-to-MIDI Transcriber — Backend Dependencies
+#  Python >= 3.9 (disarankan 3.10/3.11)
+# ============================================================
+
+# --- Web Framework / API ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20        # parsing upload multipart/form-data
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- Audio Acquisition ---
+yt-dlp==2025.1.15               # download YouTube / SoundCloud
+
+# --- Audio Pre-processing ---
+ffmpeg-python==0.2.0
+pydub==0.25.1
+soundfile==0.13.0
+librosa==0.10.2.post1
+numpy==1.26.4                   # pin <2.0 demi kompatibilitas torch/numba
+
+# --- AI Transcription Engines ---
+piano-transcription-inference==0.0.6   # ENGINE UTAMA (ByteDance)
+basic-pitch==0.4.0                      # ENGINE FALLBACK (Spotify)
+torch==2.2.2                            # backend inference ByteDance
+
+# --- Music Analysis ---
+pretty_midi==0.2.10
+
+# --- Dev / Quality (opsional) ---
+ruff==0.8.6
+black==24.10.0
+pytest==8.3.4
+httpx==0.28.1                   # untuk TestClient FastAPI
